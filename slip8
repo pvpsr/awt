@@ -1,0 +1,123 @@
+
+Create a button with different style (Secondary, Primary, Success, Error, Info,
+Warning, Danger) using BootStrap
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Buttons</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+
+    <h2>Bootstrap Button Styles</h2>
+    <br>
+
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-secondary">Secondary</button>
+    <button class="btn btn-success">Success</button>
+    <button class="btn btn-danger">Danger</button>
+    <button class="btn btn-warning text-dark">Warning</button>
+    <button class="btn btn-info">Info</button>
+    <button class="btn btn-dark">Error</button>
+
+</body>
+</html>
+
+
+
+1. Model the following inventory information as a document database.
+The inventory keeps track of various items. The items are tagged in various
+categories. Items may be kept in various warehouses and each warehouse
+keeps track of the quantity of the item.
+2. Assume appropriate attributes and collections as per the query
+requirements [3]
+3. Insert at least 5 documents in each collection. [3]
+
+db.items.insertMany([
+  { item_id: 1, name: "Notebook", tags: 4, height: 10, status: "A" },
+  { item_id: 2, name: "Planner", tags: 3, height: 9, status: "B" },
+  { item_id: 3, name: "Pen", tags: 2, height: 5, status: "A" },
+  { item_id: 4, name: "Marker", tags: 6, height: 12, status: "B" },
+  { item_id: 5, name: "Diary", tags: 4, height: 11, status: "A" }
+]);
+
+db.warehouses.insertMany([
+  { wid: 1, wname: "Central Depot", city: "Nashik" },
+  { wid: 2, wname: "East Store", city: "Pune" },
+  { wid: 3, wname: "North Hub", city: "Mumbai" },
+  { wid: 4, wname: "South Point", city: "Nashik" },
+  { wid: 5, wname: "West Station", city: "Aurangabad" }
+]);
+
+
+db.inventory.insertMany([
+  { item_id: 1, wid: 1, qty: 500 },
+  { item_id: 2, wid: 2, qty: 15 },
+  { item_id: 3, wid: 3, qty: 80 },
+  { item_id: 4, wid: 4, qty: 40 },
+  { item_id: 5, wid: 5, qty: 350 }
+]);
+
+
+
+4. Answer the following Queries.
+a. List all the items qty is greater than 300 [3]
+
+db.inventory.find({ qty: { $gt: 300 } })
+
+b. List all items which have tags less than 5 [3]
+
+db.items.find({ tags: { $lt: 5 } })
+
+c. List all items having status equal to “B” or having quantity less than
+50 and height of the product should be greater than 8 [4]
+
+db.items.aggregate([
+  {
+    $lookup: {
+      from: "inventory",
+      localField: "item_id",
+      foreignField: "item_id",
+      as: "inv"
+    }
+  },
+  { $unwind: "$inv" },
+  {
+    $match: {
+      $or: [
+        { status: "B" },
+        { $and: [ { "inv.qty": { $lt: 50 } }, { height: { $gt: 8 } } ] }
+      ]
+    }
+  }
+])
+
+d. Find all warehouse that keeps item “Planner” and having in
+stock quantity less than 20 
+db.items.aggregate([
+  { $match: { name: "Planner" } },
+  {
+    $lookup: {
+      from: "inventory",
+      localField: "item_id",
+      foreignField: "item_id",
+      as: "inv"
+    }
+  },
+  { $unwind: "$inv" },
+  { $match: { "inv.qty": { $lt: 20 } } },
+  {
+    $lookup: {
+      from: "warehouses",
+      localField: "inv.wid",
+      foreignField: "wid",
+      as: "warehouse"
+    }
+  }
+])

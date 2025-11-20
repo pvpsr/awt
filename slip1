@@ -1,0 +1,177 @@
+Write the HTML5 code for generating the form as shown below. Apply the
+internal CSS to the following form to change the font size of the heading to
+6pt and change the color to red and also change the background color to
+yellow
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Project Management Form</title>
+
+    <style>
+      body {
+        background-color: yellow;
+        font-family: Arial, sans-serif;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 6pt;
+        color: red;
+        text-decoration: underline;
+      }
+
+      .container {
+        width: 450px;
+        margin: auto;
+        padding: 20px;
+        background-color: #7fffd4;
+        border-radius: 10px;
+      }
+
+      label {
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      textarea,
+      input[type="date"],
+      select {
+        width: 95%;
+        padding: 8px;
+        margin: 6px 0 15px 0;
+        border-radius: 5px;
+        border: 1px solid #777;
+      }
+
+      .btn {
+        padding: 8px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .submit {
+        background-color: #32cd32;
+        color: white;
+      }
+
+      .clear {
+        background-color: #6a5acd;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Project Management</h2>
+
+    <div class="container">
+      <form>
+        <label>Project Name</label><br />
+        <input type="text" placeholder="project name" />
+
+        <label>Assigned to</label><br />
+        <select>
+          <option>Er Merry Petision</option>
+          <option>Er John Smith</option>
+          <option>Er Alex Wilson</option>
+        </select>
+
+        <label>Start Date</label><br />
+        <input type="date" />
+
+        <label>End Date</label><br />
+        <input type="date" />
+
+        <label>Priority</label><br />
+        <input type="radio" name="p" /> High
+        <input type="radio" name="p" /> Average
+        <input type="radio" name="p" /> Low <br /><br />
+
+        <label>Description</label><br />
+        <textarea rows="4" cols="40"></textarea>
+        <br />
+
+        <button class="btn submit">Submit</button>
+        <button class="btn clear" type="reset">Clear</button>
+      </form>
+    </div>
+  </body>
+</html>
+
+
+1. Model the following Property system as a document database. Consider a
+set of Property, Owner. One owner can buy many properties.
+2. Assume appropriate attributes and collections as per the query requirements.
+[3]
+3. Insert at least 05 documents in each collection. [3]
+
+db.owner.insertMany([
+  { owner_id: 1, owner_name: "Mr. Patil", mobile: "9876543210", address: "Pune" },
+  { owner_id: 2, owner_name: "Mr. Shinde", mobile: "9823456780", address: "Nashik" },
+  { owner_id: 3, owner_name: "Mr. Jadhav", mobile: "9898989898", address: "Mumbai" },
+  { owner_id: 4, owner_name: "Mrs. Pawar", mobile: "9765432109", address: "Satara" },
+  { owner_id: 5, owner_name: "Mr. Deshmukh", mobile: "9123456780", address: "Kolhapur" }
+]);
+
+
+db.property.insertMany([
+  { property_id: 101, owner_id: 1, area: "Kothrud", city: "Pune", size: "1200sqft", rate: 95000 },
+  { property_id: 102, owner_id: 1, area: "Gangapur Road", city: "Nashik", size: "1500sqft", rate: 125000 },
+  { property_id: 103, owner_id: 2, area: "MG Road", city: "Nashik", size: "1000sqft", rate: 85000 },
+  { property_id: 104, owner_id: 3, area: "Andheri", city: "Mumbai", size: "1400sqft", rate: 200000 },
+  { property_id: 105, owner_id: 4, area: "Karve Nagar", city: "Pune", size: "900sqft", rate: 75000 }
+]);
+
+
+
+4. Answer the following Queries
+a. Display area wise property details. [3]
+
+db.property.find({}, { area: 1, city: 1, size: 1, rate: 1 });
+
+
+
+b. Display property owned by 'Mr.Patil' having minimum rate [3]
+
+db.property.aggregate([
+  {
+    $lookup: {
+      from: "owner",
+      localField: "owner_id",
+      foreignField: "owner_id",
+      as: "owner_details"
+    }
+  },
+  { $match: { "owner_details.owner_name": "Mr. Patil" } },
+  { $sort: { rate: 1 } },
+  { $limit: 1 }
+]);
+
+c. Give the details of owner whose property is at “Nashik”. [4]
+
+db.property.aggregate([
+  { $match: { city: "Nashik" } },
+  {
+    $lookup: {
+      from: "owner",
+      localField: "owner_id",
+      foreignField: "owner_id",
+      as: "owner_details"
+    }
+  }
+]);
+
+
+
+d. Display area of property whose rate is less than 100000. [4]
+
+db.property.find(
+  { rate: { $lt: 100000 } },
+  { area: 1, city: 1, rate: 1 }
+);
+
+
+

@@ -1,0 +1,132 @@
+Write a HTML code which will divide web page in three frames. First frame
+should consists of company name as heading. Second frame should consists
+of name of departments with hyperlink. Once click on any department, it
+should display information of that department in third frame.
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frames Example</title>
+</head>
+
+<frameset rows="20%,80%">
+    
+    <!-- Frame 1 : Company Name -->
+    <frame srcdoc="
+        <h1 style='text-align:center; color:blue;'>ABC Company</h1>
+    ">
+
+    <!-- Remaining Two Frames -->
+    <frameset cols='30%,70%'>
+
+        <!-- Frame 2 : Departments Menu -->
+        <frame srcdoc="
+            <h3>Departments</h3>
+            <a href='hr' target='display'>HR Department</a><br><br>
+            <a href='it' target='display'>IT Department</a><br><br>
+            <a href='sales' target='display'>Sales Department</a><br><br>
+        ">
+
+        <!-- Frame 3 : Department Information Display -->
+        <frame name='display' srcdoc='<h2>Select a department</h2>'>
+
+    </frameset>
+
+</frameset>
+
+<!-- Department contents using <template> trick -->
+<template id='hr'>
+    <h2>HR Department</h2>
+    <p>Handles recruitment, employee records and training.</p>
+</template>
+
+<template id='it'>
+    <h2>IT Department</h2>
+    <p>Handles computers, networking and software support.</p>
+</template>
+
+<template id='sales'>
+    <h2>Sales Department</h2>
+    <p>Handles sales, customer relations and marketing.</p>
+</template>
+
+</html>
+
+
+
+1. Model the following sales system as a document database. Consider a
+set of products, customers, orders and invoices. An invoice is generated
+when an order is processed.
+2. Assume appropriate attributes and collections as per the query
+requirements.[3]
+3. Insert at least 5 documents in each collection. [3]
+
+db.products.insertMany([
+  { pid: 101, pname: "Laptop", price: 55000, stock: 20 },
+  { pid: 102, pname: "Smartphone", price: 20000, stock: 50 },
+  { pid: 103, pname: "Tablet", price: 30000, stock: 30 },
+  { pid: 104, pname: "Headphones", price: 2000, stock: 100 },
+  { pid: 105, pname: "Smartwatch", price: 8000, stock: 60 }
+])
+
+
+db.customers.insertMany([
+  { cid: 1, cname: "Mr. Rajiv", city: "Pune", phone: 9876543210 },
+  { cid: 2, cname: "Anita", city: "Mumbai", phone: 9123456780 },
+  { cid: 3, cname: "Deepak", city: "Nashik", phone: 9988776655 },
+  { cid: 4, cname: "Kiran", city: "Pune", phone: 8877665544 },
+  { cid: 5, cname: "Rahul", city: "Delhi", phone: 7788996655 }
+])
+
+db.orders.insertMany([
+  { oid: 501, cid: 1, pid: 101, qty: 1, order_value: 55000, status: "processed" },
+  { oid: 502, cid: 2, pid: 102, qty: 2, order_value: 40000, status: "processed" },
+  { oid: 503, cid: 1, pid: 104, qty: 3, order_value: 6000, status: "pending" },
+  { oid: 504, cid: 3, pid: 103, qty: 1, order_value: 30000, status: "processed" },
+  { oid: 505, cid: 4, pid: 105, qty: 4, order_value: 32000, status: "pending" }
+])
+
+db.invoices.insertMany([
+  { inv_id: 9001, oid: 501, inv_date: "2023-10-01", amount: 55000 },
+  { inv_id: 9002, oid: 502, inv_date: "2023-10-03", amount: 40000 },
+  { inv_id: 9003, oid: 504, inv_date: "2023-10-06", amount: 30000 }
+])
+
+4. Answer the following Queries.
+a. List all products in the inventory. [3]
+
+db.products.find()
+
+
+b. List the details of orders with a value >20000. [3]
+
+db.orders.find({ order_value: { $gt: 20000 } })
+
+
+c. List all the orders which has not been processed (invoice not
+generated)[4]
+
+db.orders.find({ order_value: { $gt: 20000 } })
+
+d. List all the orders along with their invoice for “Mr. Rajiv”.[4]
+
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "customers",
+      localField: "cid",
+      foreignField: "cid",
+      as: "customer"
+    }
+  },
+  { $match: { "customer.cname": "Mr. Rajiv" } },
+  {
+    $lookup: {
+      from: "invoices",
+      localField: "oid",
+      foreignField: "oid",
+      as: "invoice"
+    }
+  }
+])

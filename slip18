@@ -1,0 +1,124 @@
+Create a web page, place an image in center and apply 2d transformation on
+ it. (rotation, scaling, translation
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>2D Transformations on Image</title>
+
+    <style>
+        /* Center everything on page */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Image styling */
+        img {
+            width: 250px;
+            transition: 0.8s ease;
+            border: 4px solid black;
+            padding: 10px;
+            background: white;
+        }
+
+        /* Apply transformation on hover */
+        img:hover {
+            transform:
+                rotate(20deg)         /* Rotation */
+                scale(1.3)            /* Scaling */
+                translate(30px, -20px); /* Translation */
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- Image in Center -->
+    <img src="your-image.jpg" alt="Transformed Image">
+
+</body>
+</html>
+
+
+Model the following Doctor’s information system as a graph model, and
+answer the following queries using Cypher.
+Consider the doctors in and around Pune. Each Doctor is specialized in
+some stream like Pediatric, Gynaec, Heart Specialist, Cancer Specialist,
+ENT, etc. A doctor may be a visiting doctor across many hospitals or he
+may own a clinic. A person can provide a review/can recommend a
+doctor.
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+CREATE 
+(DrA:Doctor {name:"Dr. Joshi", specialization:"Orthopedic", area:"Kothrud", experience:12}),
+(DrB:Doctor {name:"Dr. Patil", specialization:"Pediatric", area:"Seren Medows", experience:8}),
+(DrC:Doctor {name:"Dr. Kulkarni", specialization:"Cardiologist", area:"Pune", experience:15}),
+(DrD:Doctor {name:"Dr. Sharma", specialization:"Pediatric", area:"Seren Medows", experience:10}),
+
+(H1:Hospital {name:"City Care Hospital", location:"Kothrud"}),
+(H2:Hospital {name:"Ruby Hospital", location:"Pune"}),
+(H3:Hospital {name:"MedPlus Hospital", location:"Seren Medows"}),
+
+(C1:Clinic {name:"Joshi Ortho Clinic", location:"Kothrud"}),
+
+(P1:Person {name:"Rohan", age:25}),
+(P2:Person {name:"Sneha", age:30}),
+(P3:Person {name:"Sameer", age:22}),
+
+// Relationships
+DrA-[:VISITS]->H1,
+DrA-[:OWNS]->C1,
+DrA-[:VISITS]->H2,
+
+DrB-[:VISITS]->H3,
+DrD-[:VISITS]->H3,
+
+P1-[:REVIEWS {rating:4, comment:"Good treatment", date:"2023-01-12"}]->DrB,
+P2-[:RECOMMENDS]->DrB,
+P3-[:RECOMMENDS]->DrD
+
+
+3. Answer the Queries
+a. List the Orthopedic doctors in ……. Area. [3]
+
+MATCH (d:Doctor)
+WHERE d.specialization = "Orthopedic" 
+  AND d.area = "Kothrud"
+RETURN d.name AS Orthopedic_Doctors;
+
+b. List the doctors who has specialization in ____ [3]
+
+MATCH (d:Doctor)
+WHERE d.specialization = "Pediatric"
+RETURN d.name AS Pediatric_Doctors, d.area AS Area;
+
+c. List the most recommended Pediatrics in Seren Medows. [4]
+
+MATCH (p:Person)-[:RECOMMENDS]->(d:Doctor)
+WHERE d.specialization = "Pediatric"
+  AND d.area = "Seren Medows"
+RETURN d.name AS Pediatric_Doctor, COUNT(p) AS Total_Recommendations
+ORDER BY Total_Recommendations DESC
+LIMIT 1;
+
+d. List all the who visits more than 2 hospitals [4]
+
+MATCH (d:Doctor)-[:VISITS]->(h:Hospital)
+WITH d, COUNT(h) AS hospitalsVisited
+WHERE hospitalsVisited > 2
+RETURN d.name AS Doctor, hospitalsVisited;
+
+
+

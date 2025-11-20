@@ -1,0 +1,218 @@
+ Create HTML web-page using Bootstrap as shown below
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f2f2;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .btn-submit {
+            width: 100%;
+            background: #f0ad4e;
+            border: none;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .btn-submit:hover {
+            background: #ec971f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="form-title">Registration Form</div>
+
+        <form>
+            <!-- First Name -->
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="First Name">
+                </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Last Name">
+                </div>
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+                <label class="form-label">Department / Office</label>
+                <select class="form-select">
+                    <option selected>Select your Department/Office</option>
+                    <option>HR</option>
+                    <option>Finance</option>
+                    <option>Admin</option>
+                    <option>IT</option>
+                </select>
+            </div>
+
+            <!-- Username -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-person-circle"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Username">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" class="form-control" placeholder="Password">
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" class="form-control" placeholder="Confirm Password">
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">E-Mail</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+                    <input type="email" class="form-control" placeholder="E-Mail Address">
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="mb-4">
+                <label class="form-label">Contact No.</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-telephone"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="(639)">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="btn btn-submit">SUBMIT</button>
+        </form>
+    </div>
+
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</body>
+</html>
+
+
+
+ Model the following movie system as a Graph database.
+Consider a information about of movie and actors. One movie can have
+more than one actor
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+Create Movie Nodes
+CREATE (:Movie {movie_id:1, title:'Pathaan', year:2023, business:1050, awards:5});
+CREATE (:Movie {movie_id:2, title:'Dangal', year:2016, business:2100, awards:7});
+CREATE (:Movie {movie_id:3, title:'Chennai Express', year:2013, business:423, awards:3});
+CREATE (:Movie {movie_id:4, title:'Jawan', year:2023, business:1150, awards:4});
+CREATE (:Movie {movie_id:5, title:'Krrish 3', year:2013, business:374, awards:2});
+
+Create Actor Nodes
+CREATE (:Actor {actor_id:1, name:'Shahrukh Khan', age:58, nationality:'Indian'});
+CREATE (:Actor {actor_id:2, name:'Deepika Padukone', age:37, nationality:'Indian'});
+CREATE (:Actor {actor_id:3, name:'Amir Khan', age:60, nationality:'Indian'});
+CREATE (:Actor {actor_id:4, name:'Hrithik Roshan', age:48, nationality:'Indian'});
+CREATE (:Actor {actor_id:5, name:'John Abraham', age:50, nationality:'Indian'});
+
+Create Relationships
+MATCH (a:Actor {name:'Shahrukh Khan'}), (m:Movie {title:'Pathaan'})
+CREATE (a)-[:ACTED_IN {role:'Lead'}]->(m);
+
+MATCH (a:Actor {name:'Deepika Padukone'}), (m:Movie {title:'Pathaan'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Shahrukh Khan'}), (m:Movie {title:'Jawan'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Shahrukh Khan'}), (m:Movie {title:'Chennai Express'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Amir Khan'}), (m:Movie {title:'Dangal'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Hrithik Roshan'}), (m:Movie {title:'Krrish 3'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+
+
+3. Answer the Queries:
+a. Find movie which made highest business. [3]
+
+MATCH (m:Movie)
+RETURN m.title AS Movie, m.business AS Collection
+ORDER BY m.business DESC
+LIMIT 1;
+
+b. Display details of movie along with actors. [3]
+
+MATCH (m:Movie)
+RETURN m.title AS Movie, m.business AS Collection
+ORDER BY m.business DESC
+LIMIT 1;
+
+c. List all the movie of “Shahrukh Khan”. [4]
+MATCH (a:Actor {name:'Shahrukh Khan'})-[:ACTED_IN]->(m:Movie)
+RETURN m.title AS Shahrukh_Movies;
+
+d. Display all movie having more than 2 awards received
+ [4]
+ MATCH (m:Movie)
+WHERE m.awards > 2
+RETURN m.title AS Award_Winning_Movies, m.awards AS Awards;

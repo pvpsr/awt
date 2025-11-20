@@ -1,0 +1,188 @@
+Create a web page to create 3D text. Apply all text effects like text shadow,
+text overflow, wordwrap etc
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Text Effects</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #222;
+        color: #fff;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h1 {
+        font-size: 60px;
+        color: #ff6347;
+        /* 3D Text Shadow */
+        text-shadow: 2px 2px 0 #000,
+                     4px 4px 0 rgba(0,0,0,0.5),
+                     6px 6px 0 rgba(0,0,0,0.3);
+        letter-spacing: 2px;
+        line-height: 1.2;
+        margin-bottom: 50px;
+    }
+
+    .text-container {
+        width: 500px;
+        margin: auto;
+        background-color: #333;
+        padding: 20px;
+        border-radius: 10px;
+        overflow: hidden; /* Hide overflow text */
+    }
+
+    .effect-text {
+        font-size: 24px;
+        color: #00ffcc;
+        /* Text Shadow for depth */
+        text-shadow: 1px 1px 2px #000, 2px 2px 4px #555;
+        /* Word wrap & overflow */
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: nowrap; /* Try changing to normal */
+        text-overflow: ellipsis;
+        padding: 10px;
+        border: 1px solid #00ffcc;
+        border-radius: 5px;
+    }
+
+    /* Example of hover effect for text */
+    .effect-text:hover {
+        color: #ff0;
+        text-shadow: 2px 2px 5px #000, 4px 4px 10px #333;
+    }
+
+    /* Multiple line text example */
+    .multi-line {
+        width: 400px;
+        margin: 20px auto;
+        background: #444;
+        padding: 15px;
+        border-radius: 5px;
+        color: #fff;
+        font-size: 20px;
+        line-height: 1.5;
+        word-wrap: break-word; /* Wrap long words */
+        text-overflow: ellipsis;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>3D Text Example</h1>
+
+<div class="text-container">
+    <div class="effect-text">
+        This is 3D text with shadow effects. Hover to see more!
+    </div>
+</div>
+
+<div class="multi-line">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent ullamcorper, justo eu bibendum porttitor, massa orci bibendum ligula, vitae facilisis nibh nisi a magna.
+</div>
+
+</body>
+</html>
+
+
+
+Model the following Car Showroom information as a graph model,and answer
+ the queries using Cypher. Consider a car showroom with different models of
+ cars like sofas Honda city, Skoda, Creta, Swift, Ertiga etc. Showroom is
+ divided into different sections, onesection for each car model; each section is
+ handled by a sales staff. Asales staff can handle one or more sections.
+ Customer may enquire about car. An enquiry may result in a purchase by the
+ customer.
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+// Sales Staff
+CREATE (:SalesStaff {name:'Mr. Narayan'});
+CREATE (:SalesStaff {name:'Ms. Priya'});
+
+// Car Models
+CREATE (:CarModel {name:'Honda City'});
+CREATE (:CarModel {name:'Skoda'});
+CREATE (:CarModel {name:'Creta'});
+CREATE (:CarModel {name:'Swift'});
+CREATE (:CarModel {name:'Ertiga'});
+
+// Sections
+CREATE (:Section {name:'Section A'});
+CREATE (:Section {name:'Section B'});
+CREATE (:Section {name:'Section C'});
+CREATE (:Section {name:'Section D'});
+CREATE (:Section {name:'Section E'});
+
+// Assign Sections to Staff
+MATCH (s:SalesStaff {name:'Mr. Narayan'}), (sec:Section {name:'Section A'})
+CREATE (s)-[:HANDLES]->(sec);
+
+MATCH (s:SalesStaff {name:'Mr. Narayan'}), (sec:Section {name:'Section B'})
+CREATE (s)-[:HANDLES]->(sec);
+
+MATCH (s:SalesStaff {name:'Ms. Priya'}), (sec:Section {name:'Section C'})
+CREATE (s)-[:HANDLES]->(sec);
+
+MATCH (sec:Section {name:'Section A'}), (c:CarModel {name:'Honda City'})
+CREATE (sec)-[:DISPLAYS]->(c);
+
+MATCH (sec:Section {name:'Section B'}), (c:CarModel {name:'Skoda'})
+CREATE (sec)-[:DISPLAYS]->(c);
+
+MATCH (sec:Section {name:'Section C'}), (c:CarModel {name:'Creta'})
+CREATE (sec)-[:DISPLAYS]->(c);
+
+MATCH (sec:Section {name:'Section D'}), (c:CarModel {name:'Swift'})
+CREATE (sec)-[:DISPLAYS]->(c);
+
+MATCH (sec:Section {name:'Section E'}), (c:CarModel {name:'Ertiga'})
+CREATE (sec)-[:DISPLAYS]->(c);
+
+// Customers
+CREATE (:Customer {name:'Alice'});
+CREATE (:Customer {name:'Bob'});
+CREATE (:Customer {name:'Charlie'});
+
+// Enquiries
+MATCH (c:Customer {name:'Alice'}), (car:CarModel {name:'Honda City'})
+CREATE (c)-[:ENQUIRY {date:'2025-11-19'}]->(car);
+
+MATCH (c:Customer {name:'Bob'}), (car:CarModel {name:'Creta'})
+CREATE (c)-[:ENQUIRY {date:'2025-11-19'}]->(car);
+
+// Purchases
+MATCH (c:Customer {name:'Alice'}), (car:CarModel {name:'Honda City'})
+CREATE (c)-[:PURCHASED {date:'2025-11-19'}]->(car);
+
+3. Answer the following queries:
+a. List the types of cars available in the showroom. [3]
+MATCH (c:CarModel)
+RETURN c.name;
+
+b. List the sections handled by Mr. Narayan. [3]
+MATCH (s:SalesStaff {name:'Mr. Narayan'})-[:HANDLES]->(sec:Section)
+RETURN sec.name;
+
+
+c. List the names of customers who have done only enquiry but not
+made any purchase. [4]
+
+MATCH (cust:Customer)-[:ENQUIRY]->(c:CarModel)
+WHERE NOT (cust)-[:PURCHASED]->(:CarModel)
+RETURN cust.name;
+
+d. List the highly sale car model. [4]
+MATCH (c:CarModel)<-[:PURCHASED]-(:Customer)
+RETURN c.name, COUNT(*) AS total_sales
+ORDER BY total_sales DESC
+LIMIT 1;

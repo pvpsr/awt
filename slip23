@@ -1,0 +1,162 @@
+Create a web page to display image on screen
+Apply the following
+a. Display image in tiles
+b. Rotate image in clockwise and anticlockwise direction
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Tiles & Rotation</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f0f0f0;
+        padding: 20px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    /* Container for tiled images */
+    .tiles-container {
+        display: grid;
+        grid-template-columns: repeat(3, 150px); /* 3 columns */
+        grid-gap: 10px;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .tiles-container img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border: 2px solid #333;
+        transition: transform 0.3s;
+    }
+
+    /* Rotation buttons */
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+</style>
+</head>
+<body>
+
+<h2>Image Tiles & Rotation</h2>
+
+<div class="tiles-container" id="tilesContainer">
+    <img src="https://via.placeholder.com/150" id="image1" alt="Tile 1">
+    <img src="https://via.placeholder.com/150" id="image2" alt="Tile 2">
+    <img src="https://via.placeholder.com/150" id="image3" alt="Tile 3">
+    <img src="https://via.placeholder.com/150" id="image4" alt="Tile 4">
+    <img src="https://via.placeholder.com/150" id="image5" alt="Tile 5">
+    <img src="https://via.placeholder.com/150" id="image6" alt="Tile 6">
+</div>
+
+<!-- Rotation Buttons -->
+
+<button onclick="rotateImage('clockwise')">Rotate Clockwise</button>
+<button onclick="rotateImage('anticlockwise')">Rotate Anticlockwise</button>
+
+<script>
+    let rotation = 0; // Current rotation in degrees
+    const tiles = document.querySelectorAll('.tiles-container img');
+
+    function rotateImage(direction) {
+        if(direction === 'clockwise') {
+            rotation += 90;
+        } else if(direction === 'anticlockwise') {
+            rotation -= 90;
+        }
+        tiles.forEach(img => {
+            img.style.transform = `rotate(${rotation}deg)`;
+        });
+    }
+</script>
+
+</body>
+</html>
+
+
+Model the following Automobile information system as a graph model,and
+answer the following queries using Cypher.
+Consider an Automobile industry manufacturing different types of vehicles
+like Two- Wheeler, Four-Wheeler, etc. A customer can buyone or more types
+of vehicle. A person can recommend or rate a vehicletype.
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+// Vehicle Types
+CREATE (:VehicleType {name:'Two-Wheeler', characteristics:'Lightweight, Fuel-efficient'});
+CREATE (:VehicleType {name:'Four-Wheeler', characteristics:'Comfortable, Spacious, Safe'});
+CREATE (:VehicleType {name:'Electric Bike', characteristics:'Eco-friendly, Silent, Low Maintenance'});
+
+// Customers
+CREATE (:Customer {name:'Alice'});
+CREATE (:Customer {name:'Bob'});
+CREATE (:Customer {name:'Charlie'});
+
+// Purchases
+MATCH (c:Customer {name:'Alice'}), (v:VehicleType {name:'Two-Wheeler'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Alice'}), (v:VehicleType {name:'Four-Wheeler'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Bob'}), (v:VehicleType {name:'Two-Wheeler'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Charlie'}), (v:VehicleType {name:'Electric Bike'})
+CREATE (c)-[:BOUGHT]->(v);
+
+// Recommendations / Ratings
+MATCH (c:Customer {name:'Alice'}), (v:VehicleType {name:'Four-Wheeler'})
+CREATE (c)-[:RECOMMENDED {rating:5}]->(v);
+
+MATCH (c:Customer {name:'Bob'}), (v:VehicleType {name:'Two-Wheeler'})
+CREATE (c)-[:RECOMMENDED {rating:4}]->(v);
+
+MATCH (c:Customer {name:'Charlie'}), (v:VehicleType {name:'Electric Bike'})
+CREATE (c)-[:RECOMMENDED {rating:5}]->(v);
+
+3. Answer the following Queries:
+a. List the characteristics of four wheeler types. [3]
+MATCH (v:VehicleType {name:'Four-Wheeler'})
+RETURN v.characteristics;
+
+b. List the name of customers who bought a two wheeler vehicle. [3]
+
+MATCH (c:Customer)-[:BOUGHT]->(v:VehicleType {name:'Two-Wheeler'})
+RETURN c.name;
+
+c. List the customers who bought more than one type of vehicle. [4]
+
+MATCH (c:Customer)-[:BOUGHT]->(v:VehicleType)
+WITH c, COUNT(v) AS vehicle_count
+WHERE vehicle_count > 1
+RETURN c.name, vehicle_count;
+
+d. List the most recommended vehicle type. [4]
+
+MATCH (c:Customer)-[:RECOMMENDED]->(v:VehicleType)
+RETURN v.name, COUNT(*) AS recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1;

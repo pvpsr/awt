@@ -1,0 +1,162 @@
+Create a web page in which show a button with a text “start download” , when
+click in start download a progress bar must be initialized with value 0 then
+increase by 10 in each second, change the color of progress bar after every
+three seconds..
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Download Progress Bar</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+      }
+
+      #progress-container {
+        width: 50%;
+        height: 30px;
+        border: 2px solid #000;
+        margin: 20px auto;
+        border-radius: 5px;
+      }
+
+      #progress-bar {
+        height: 100%;
+        width: 0%;
+        background-color: red;
+        border-radius: 5px;
+        transition: width 0.5s;
+      }
+
+      #startBtn {
+        padding: 10px 20px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Download Simulation</h2>
+
+    <button id="startBtn">Start Download</button>
+
+    <div id="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <p id="status"></p>
+
+    <script>
+      let progress = 0;
+      let colorIndex = 0;
+      let colors = ["red", "orange", "green", "blue"];
+
+      document
+        .getElementById("startBtn")
+        .addEventListener("click", function () {
+          progress = 0;
+          colorIndex = 0;
+
+          document.getElementById("progress-bar").style.width = "0%";
+          document.getElementById("progress-bar").style.backgroundColor =
+            colors[colorIndex];
+
+          document.getElementById("status").innerHTML = "Download Started...";
+
+          let interval = setInterval(() => {
+            progress += 10;
+
+            document.getElementById("progress-bar").style.width =
+              progress + "%";
+
+            // Change color every 3 seconds (i.e., after each 30% increase)
+            if (progress % 30 === 0) {
+              colorIndex = (colorIndex + 1) % colors.length;
+              document.getElementById("progress-bar").style.backgroundColor =
+                colors[colorIndex];
+            }
+
+            if (progress >= 100) {
+              clearInterval(interval);
+              document.getElementById("status").innerHTML =
+                "Download Completed!";
+            }
+          }, 1000); // increases by 10 per second
+        });
+    </script>
+  </body>
+</html>
+
+
+
+Model the following Laptop manufacturing information system as a
+graph model, and answer the following queries using Cypher.
+Consider an Laptop manufacturing industries which produces different
+types of laptops. A customer can buya laptop, recommend or rate a the
+product.
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model.[3]
+
+Manufacturers
+CREATE (m1:Manufacturer {name:'DELL', location:'USA'}),
+       (m2:Manufacturer {name:'HP', location:'India'}),
+       (m3:Manufacturer {name:'Lenovo', location:'China'});
+
+Laptops
+CREATE (l1:Laptop {name:'Inspiron 15', company:'DELL', processor:'i5', ram:'8GB', storage:'512GB SSD', price:55000}),
+       (l2:Laptop {name:'XPS 13', company:'DELL', processor:'i7', ram:'16GB', storage:'1TB SSD', price:120000}),
+       (l3:Laptop {name:'Pavilion', company:'HP', processor:'Ryzen 5', ram:'8GB', storage:'512GB SSD', price:60000}),
+       (l4:Laptop {name:'ThinkPad T14', company:'Lenovo', processor:'i5', ram:'8GB', storage:'512GB SSD', price:75000});
+
+Customers
+CREATE (c1:Customer {name:'Aniket', phone:'9991112222'}),
+       (c2:Customer {name:'Rushi', phone:'9992223333'}),
+       (c3:Customer {name:'Vaibhav', phone:'9993334444'}),
+       (c4:Customer {name:'Pradeep', phone:'9994445555'});
+
+Relationships (PRODUCES)
+MATCH (m1:Manufacturer {name:'DELL'}), (l1:Laptop {name:'Inspiron 15'})
+CREATE (m1)-[:PRODUCES]->(l1);
+
+MATCH (m1), (l2) CREATE (m1)-[:PRODUCES]->(l2);
+MATCH (m2), (l3) CREATE (m2)-[:PRODUCES]->(l3);
+MATCH (m3), (l4) CREATE (m3)-[:PRODUCES]->(l4);
+
+Purchase, Rating, Recommendations
+MATCH (c1),(l1) CREATE (c1)-[:BOUGHT {date:'26/01/2023', price:55000}]->(l1);
+MATCH (c2),(l1) CREATE (c2)-[:BOUGHT {date:'26/01/2023'}]->(l1);
+MATCH (c3),(l3) CREATE (c3)-[:BOUGHT {date:'20/02/2023'}]->(l3);
+
+MATCH (c1),(l1) CREATE (c1)-[:RATED {stars:4, review:'Good laptop'}]->(l1);
+MATCH (c2),(l1) CREATE (c2)-[:RECOMMENDED {comment:'Best for office use'}]->(l1);
+
+MATCH (c1),(c2) CREATE (c1)-[:FRIEND_OF]->(c2);
+
+
+3. Answer the Queries
+a. List the characteristics of…….. laptop. [3]
+MATCH (l:Laptop {name:'Inspiron 15'})
+RETURN l;
+
+b. List the name of customers who bought a “DELL” company
+laptop [3]
+MATCH (c:Customer)-[:BOUGHT]->(l:Laptop {company:'DELL'})
+RETURN c.name;
+
+c. List the customers who purchase a device on “26/01/2023”[4]
+MATCH (c:Customer)-[b:BOUGHT]->(l:Laptop)
+WHERE b.date = '26/01/2023'
+RETURN c.name, l.name;
+
+d. List the most recommended device.[4]
+MATCH (c:Customer)-[:RECOMMENDED]->(l:Laptop)
+RETURN l.name, COUNT(*) AS recommendations
+ORDER BY recommendations DESC
+LIMIT 1;
+

@@ -1,0 +1,327 @@
+Create a web page being rendered in the browser consists of many things -
+ logo, informative text, pictures, hyperlinks, navigational structure and table.
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sample Web Page</title>
+
+  <style>
+    /* --- Basic layout & fonts --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      line-height: 1.5;
+      color: #222;
+      background: #f7f9fb;
+    }
+
+    /* --- Header / Logo & Nav --- */
+    header {
+      background: #0d6efd;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header img.logo {
+      width: 60px; height: 60px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: white;
+      padding: 4px;
+    }
+
+    nav {
+      margin-left: auto;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    /* --- Main content --- */
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: white;
+      padding: 18px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero .text {
+      flex: 1;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #0d3d91;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #444;
+    }
+
+    /* --- Images section --- */
+    .gallery {
+      display: flex;
+      gap: 12px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .gallery img {
+      width: calc(33% - 8px);
+      min-width: 180px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    /* --- Links / info box --- */
+    .info {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+
+    .info a { color: #0d6efd; text-decoration:none; }
+    .info a:hover { text-decoration: underline; }
+
+    /* --- Table --- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e9eef5;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f6ff;
+      color: #0d3d91;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* --- Responsive adjustments --- */
+    @media (max-width:760px) {
+      .hero { flex-direction: column; align-items:flex-start; }
+      .gallery img { width: calc(50% - 8px); }
+      nav { margin-left: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <!-- Replace 'logo.png' with your logo file -->
+    <img class="logo" src="logo.png" alt="Site Logo (replace logo.png)" />
+    <div>
+      <div style="font-size:14px; opacity:0.9">MyCompany</div>
+      <div style="font-size:12px; opacity:0.85">Bringing solutions since 2020</div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- HERO: Informative text -->
+    <section id="home" class="hero">
+      <div class="text">
+        <h1>Welcome to MyCompany</h1>
+        <p>
+          We deliver high quality web & software solutions. Explore our services,
+          read customer reviews, and check our latest projects below.
+        </p>
+      </div>
+
+      <!-- small image or badge -->
+      <div style="text-align:center;">
+        <img src="badge.png" alt="award badge (replace badge.png)" style="width:90px; border-radius:6px;">
+      </div>
+    </section>
+
+    <!-- GALLERY: Pictures / thumbnails -->
+    <section class="gallery" aria-label="gallery">
+      <!-- Replace these with real image file names -->
+      <img src="photo1.jpg" alt="Project photo 1 (replace photo1.jpg)">
+      <img src="photo2.jpg" alt="Project photo 2 (replace photo2.jpg)">
+      <img src="photo3.jpg" alt="Project photo 3 (replace photo3.jpg)">
+    </section>
+
+    <!-- INFO / HYPERLINKS -->
+    <section class="info" id="about">
+      <h3 style="margin-top:0;">About Us</h3>
+      <p>
+        MyCompany is focused on creating user-friendly web applications.
+        Learn more on our <a href="https://example.com" target="_blank" rel="noopener">official site</a>.
+      </p>
+      <p>
+        Useful links:
+        <a href="#services">Services</a> |
+        <a href="#contact">Contact Us</a> |
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </section>
+
+    <!-- TABLE: Example data -->
+    <section id="services" style="margin-bottom:18px;">
+      <h3>Service Team</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Amit</td>
+            <td>Shirsath</td>
+            <td>amit@example.com</td>
+            <td>Frontend Dev</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Pooja</td>
+            <td>Patil</td>
+            <td>pooja@example.com</td>
+            <td>Backend Dev</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Rohan</td>
+            <td>Deshmukh</td>
+            <td>rohan@example.com</td>
+            <td>Designer</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="info">
+      <h3 style="margin-top:0;">Contact</h3>
+      <p>Email: <a href="mailto:info@mycompany.com">info@mycompany.com</a> | Phone: +91 98765 43210</p>
+    </section>
+
+  </div> <!-- /.container -->
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 MyCompany. All rights reserved.
+  </footer>
+
+</body>
+</html>
+
+
+
+
+
+ 1. Model the following information as a document database.
+A customer can take different policies and get the benefit. There are
+different types of policies provided by various companies
+
+{
+  "policy_id": 101,
+  "policy_name": "Komal Jeevan",
+  "company": "LIC",
+  "premium": 12000,
+  "type": "Monthly"
+}
+
+
+2. Assume appropriate attributes and collections as per the query
+requirements. [3]
+3. Insert at least 5 documents in each collection. [3]
+db.customers.insertMany([
+  { cust_id: 1, name: "Amit", policy_id: 101 },
+  { cust_id: 2, name: "Pooja", policy_id: 102 },
+  { cust_id: 3, name: "Rahul", policy_id: 103 },
+  { cust_id: 4, name: "Sneha", policy_id: 104 },
+  { cust_id: 5, name: "Mahesh", policy_id: 105 }
+])
+
+db.policies.insertMany([
+  { policy_id: 101, policy_name: "Komal Jeevan", company: "LIC", premium: 12000, type: "Monthly" },
+  { policy_id: 102, policy_name: "Jeevan Anand", company: "LIC", premium: 15000, type: "Yearly" },
+  { policy_id: 103, policy_name: "Health Plus", company: "Star Health", premium: 8000, type: "Half Yearly" },
+  { policy_id: 104, policy_name: "Secure Life", company: "HDFC", premium: 6000, type: "Monthly" },
+  { policy_id: 105, policy_name: "Future Protect", company: "Tata AIA", premium: 10000, type: "Half Yearly" }
+])
+
+4. Answer the following Queries.
+a. List the details of customers who have taken “Komal Jeevan” Policy
+db.policies.find({ policy_name: "Komal Jeevan" })
+db.customers.find({ policy_id: 101 })
+
+b. Display average premium amount [3]
+db.policies.aggregate([
+  { $group: { _id: null, avgPremium: { $avg: "$premium" } } }
+])
+
+c. Increase the premium amount by 5% for policy type=”Monthly”
+db.policies.updateMany(
+  { type: "Monthly" },
+  { $mul: { premium: 1.05 } }
+)
+
+d. Count no. of customers who have taken policy type “half yearly”.
+db.policies.find({ type: "Half Yearly" })
+db.customers.count({ policy_id: { $in: [103, 105] } })

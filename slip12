@@ -1,0 +1,188 @@
+Design an appropriate HTML form for customer registration visiting a
+departmental store. Form should consist of fields such as name, contact no,
+gender, preferred days of purchasing, favorite item (to be selected from a list
+of items), suggestions etc. You should provide button to submit as well as reset
+the form contents.
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Customer Registration Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+      }
+      .form-container {
+        width: 450px;
+        margin: 50px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+      }
+      h2 {
+        text-align: center;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #666;
+      }
+      .btn-group {
+        text-align: center;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Customer Registration</h2>
+
+      <form>
+        <!-- Name -->
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <!-- Contact -->
+        <label for="contact">Contact Number:</label>
+        <input
+          type="tel"
+          id="contact"
+          name="contact"
+          pattern="[0-9]{10}"
+          placeholder="10-digit number"
+          required
+        />
+
+        <!-- Gender -->
+        <label>Gender:</label><br />
+        <input type="radio" id="male" name="gender" value="Male" /> Male
+        <input type="radio" id="female" name="gender" value="Female" /> Female
+        <input type="radio" id="other" name="gender" value="Other" /> Other
+        <br /><br />
+
+        <!-- Preferred days -->
+        <label>Preferred Days of Purchasing:</label><br />
+        <input type="checkbox" name="days" value="Monday" /> Monday<br />
+        <input type="checkbox" name="days" value="Wednesday" /> Wednesday<br />
+        <input type="checkbox" name="days" value="Friday" /> Friday<br />
+        <input type="checkbox" name="days" value="Sunday" /> Sunday <br /><br />
+
+        <!-- Favorite items list -->
+        <label for="items">Favorite Item:</label>
+        <select id="items" name="items">
+          <option value="Grocery">Grocery</option>
+          <option value="Clothes">Clothes</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Home Appliances">Home Appliances</option>
+          <option value="Cosmetics">Cosmetics</option>
+        </select>
+
+        <!-- Suggestions -->
+        <label for="suggestions">Suggestions:</label>
+        <textarea
+          id="suggestions"
+          name="suggestions"
+          rows="4"
+          placeholder="Write your suggestions here..."
+        ></textarea>
+
+        <!-- Buttons -->
+        <div class="btn-group">
+          <button type="submit">Submit</button>
+          <button type="reset" style="background: red">Reset</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
+
+
+
+1. Model the following online movie information as a document database.
+Consider online movie information where the each actor has acted in one or
+more movie. Each producer has produced many movies but each movie can be
+produced by more than one producers. Each movie has one or more actors acting
+in it, in different roles.
+2. Assume appropriate attributes and collections as per the query
+requirements[3]
+
+actors
+{ actor_id, name, age, movies:[movie_ids], role }
+
+producers
+{ producer_id, name, produced_movies:[movie_ids], year }
+
+movies
+{ movie_id, name, budget, actors:[actor_ids], producers:[producer_ids] }
+
+
+3. Insert at least 05 documents in each collection. [3]
+
+db.actors.insertMany([
+ {actor_id:1, name:"Akshay", age:50, movies:[1,2], role:"Hero"},
+ {actor_id:2, name:"Salman", age:55, movies:[1], role:"Friend"},
+ {actor_id:3, name:"Kareena", age:40, movies:[2], role:"Lead Actress"},
+ {actor_id:4, name:"Ajay", movies:[3], role:"Hero"},
+ {actor_id:5, name:"John", movies:[1,3], role:"Supporting"}
+])
+
+
+db.producers.insertMany([
+ {producer_id:1, name:"Karan Johar", produced_movies:[1,2], year:2023},
+ {producer_id:2, name:"Sajid Nadiadwala", produced_movies:[1], year:2023},
+ {producer_id:3, name:"Rohit Shetty", produced_movies:[3], year:2024},
+ {producer_id:4, name:"Ekta Kapoor", produced_movies:[2,3], year:2024},
+ {producer_id:5, name:"Aditya Chopra", produced_movies:[4], year:2023}
+])
+
+
+db.movies.insertMany([
+ {movie_id:1, name:"Action King", budget:120, actors:[1,2,5], producers:[1,2]},
+ {movie_id:2, name:"Love Story", budget:90, actors:[1,3], producers:[1,4]},
+ {movie_id:3, name:"Police Force", budget:150, actors:[4,5], producers:[3,4]},
+ {movie_id:4, name:"Hero Returns", budget:70, actors:[2], producers:[5]},
+ {movie_id:5, name:"Fun Night", budget:60, actors:[3], producers:[2]}
+])
+
+
+
+4. Answer the following Queries.
+a. List the names of movies with the highest budget. [3]
+
+db.movies.find().sort({budget:-1}).limit(1)
+
+b. Display the details of producer who have produced more than
+ one movie in a year. [3]
+
+ db.producers.find({ produced_movies: { $size: 2 } })
+
+c. List the names of actors who have acted in at least one movie, in which
+‘Akshay’ has acted. [4]
+
+var mv = db.actors.findOne({name:"Akshay"}).movies;
+
+d. List the names of movies, produced by more than one produce. [4] 
+
+db.movies.find({ producers: { $size: 2 } })

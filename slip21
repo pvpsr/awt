@@ -1,0 +1,199 @@
+Write a css3 script for the student registration form with appropriate message
+ display also high light compulsory fields in a different color
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            width: 350px;
+            margin: auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        .required {
+            color: red; /* Highlight compulsory fields */
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Student Registration</h2>
+        <form id="registrationForm" onsubmit="return validateForm()">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="name" placeholder="Enter full name">
+
+            <label>Email <span class="required">*</span></label>
+            <input type="text" id="email" placeholder="Enter email">
+
+            <label>Course <span class="required">*</span></label>
+            <select id="course">
+                <option value="">Select course</option>
+                <option value="BSc">B.Sc</option>
+                <option value="BCA">BCA</option>
+                <option value="BTech">B.Tech</option>
+            </select>
+
+            <label>Password <span class="required">*</span></label>
+            <input type="password" id="password" placeholder="Enter password">
+
+            <button type="submit">Register</button>
+        </form>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var course = document.getElementById('course').value;
+            var password = document.getElementById('password').value.trim();
+            var message = document.getElementById('message');
+
+            if (name === "" || email === "" || course === "" || password === "") {
+                message.textContent = "Please fill all compulsory fields!";
+                message.style.color = "red";
+                return false;
+            }
+
+            // Simple email check
+            if (!email.includes("@")) {
+                message.textContent = "Please enter a valid email!";
+                message.style.color = "red";
+                return false;
+            }
+
+            message.textContent = "Registration Successful!";
+            message.style.color = "green";
+            return true;
+        }
+    </script>
+</body>
+</html>
+
+
+
+Write a css3 script for the student registration form with appropriate message
+ display also high light compulsory fields in a different color
+10
+Model the following Medical information as a graph model, and answerthe
+following queries using Cypher.
+There are various brands of medicine like Dr. Reddy, Cipla, SunPharma etc.
+Their uses vary across different states in India. The uses of medicine is
+measuredas %, with a high use defined as >=90%, Medium Use between 50
+to 90%, and Low Use<50%. Each medicine manufactures various types of
+medicine products like Tablet, Syrup, and Powder etc.
+1. Identify the labels and relationships, along with their properties, and drawa
+high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and visualize
+your actual Graph model. [3]
+
+// Medicine Brands
+CREATE (:MedicineBrand {name:'DrReddy'});
+CREATE (:MedicineBrand {name:'Cipla'});
+CREATE (:MedicineBrand {name:'SunPharma'});
+
+// Medicine Products
+CREATE (:MedicineProduct {name:'Paracetamol', type:'Tablet'});
+CREATE (:MedicineProduct {name:'Cough Syrup', type:'Syrup'});
+CREATE (:MedicineProduct {name:'Vitamin Powder', type:'Powder'});
+
+// States
+CREATE (:State {name:'Rajasthan'});
+CREATE (:State {name:'Gujarat'});
+
+// Relationships
+MATCH (b:MedicineBrand {name:'DrReddy'}), (p:MedicineProduct {name:'Paracetamol'})
+CREATE (b)-[:MANUFACTURES]->(p);
+
+MATCH (p:MedicineProduct {name:'Paracetamol'}), (s:State {name:'Rajasthan'})
+CREATE (p)-[:USED_IN {percentage:95}]->(s);
+
+MATCH (p:MedicineProduct {name:'Paracetamol'}), (s:State {name:'Gujarat'})
+CREATE (p)-[:USED_IN {percentage:92}]->(s);
+
+MATCH (b:MedicineBrand {name:'Cipla'}), (p:MedicineProduct {name:'Cough Syrup'})
+CREATE (b)-[:MANUFACTURES]->(p);
+
+MATCH (p:MedicineProduct {name:'Cough Syrup'}), (s:State {name:'Rajasthan'})
+CREATE (p)-[:USED_IN {percentage:85}]->(s);
+
+MATCH (b:MedicineBrand {name:'SunPharma'}), (p:MedicineProduct {name:'Vitamin Powder'})
+CREATE (b)-[:MANUFACTURES]->(p);
+
+MATCH (p:MedicineProduct {name:'Vitamin Powder'}), (s:State {name:'Gujarat'})
+CREATE (p)-[:USED_IN {percentage:60}]->(s);
+
+3. Answer the following queries using Cypher:
+a. List the names of different medicines considered in your graph [3]
+
+MATCH (p:MedicineProduct)
+RETURN p.name;
+
+b. List the medicine that are highly Used in Rajasthan. [3]
+
+MATCH (p:MedicineProduct)-[u:USED_IN]->(s:State {name:'Rajasthan'})
+WHERE u.percentage >= 90
+RETURN p.name;
+
+c. List the highly used tablet in Gujarat. [4]
+
+MATCH (p:MedicineProduct {type:'Tablet'})-[u:USED_IN]->(s:State {name:'Gujarat'})
+WHERE u.percentage >= 90
+RETURN p.name;
+
+d. List the medicine names manufacturing “Powder”
+
+MATCH (p:MedicineProduct {type:'Powder'})
+RETURN p.name;

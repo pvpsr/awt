@@ -1,0 +1,237 @@
+Write the HTML5 code for generating the form as shown below. Apply the internal
+CSS to the following form to set the font size, font color, heading , background
+color etc.
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entry Form</title>
+    <style>
+      /* General body styling */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #69b2ff; /* Updated background color */
+        padding: 20px;
+      }
+
+      /* Form container */
+      .form-container {
+        background-color: #fff;
+        padding: 20px 30px;
+        border-radius: 8px;
+        width: 400px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Heading */
+      h2 {
+        text-align: center;
+        color: #333;
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      /* Labels */
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #555;
+      }
+
+      /* Inputs */
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+      }
+
+      /* Checkbox & Radio container */
+      .option-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 5px;
+      }
+
+      /* Submit button */
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Entry Form</h2>
+      <form action="#" method="post">
+        <label for="name">Enter Your Name:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Your Name"
+          required
+        />
+
+        <label for="age">Enter Your Age:</label>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          placeholder="Your Age"
+          required
+        />
+
+        <label for="address">Enter Address:</label>
+        <input
+          type="text"
+          id="address"
+          name="address"
+          placeholder="Your Address"
+          required
+        />
+
+        <label>Choose Sex:</label>
+        <div class="option-group">
+          <input type="radio" id="male" name="sex" value="Male" required />
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="sex" value="Female" />
+          <label for="female">Female</label>
+        </div>
+
+        <label for="nationality">Select Nationality:</label>
+        <select id="nationality" name="nationality" required>
+          <option value="">--Select--</option>
+          <option value="Indian">Indian</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Tick Language Known:</label>
+        <div class="option-group">
+          <input type="checkbox" id="english" name="language" value="English" />
+          <label for="english">English</label>
+          <input type="checkbox" id="hindi" name="language" value="Hindi" />
+          <label for="hindi">Hindi</label>
+          <input type="checkbox" id="marathi" name="language" value="Marathi" />
+          <label for="marathi">Marathi</label>
+        </div>
+
+        <label for="password">Enter Your Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>
+
+
+Model the following University information system as a graph model, and
+answer the following queries using Cypher.
+University has various departments like Physics, Geography, Computer etc.
+Each department conducts various courses and a course may be conducted by
+multiple departments. Every course may have recommendations provided by
+people.
+1. Identify the labels and relationships, along with their properties, anddraw
+a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+// Departments
+CREATE (:Department {name:'Physics', head:'Dr. Sharma', location:'Building A'});
+CREATE (:Department {name:'Geography', head:'Dr. Verma', location:'Building B'});
+CREATE (:Department {name:'Computer', head:'Dr. Mehta', location:'Building C'});
+CREATE (:Department {name:'Mathematics', head:'Dr. Rao', location:'Building D'});
+
+// Courses
+CREATE (:Course {name:'Quantum Mechanics', credits:4});
+CREATE (:Course {name:'Geography of India', credits:3});
+CREATE (:Course {name:'Data Structures', credits:4});
+CREATE (:Course {name:'Calculus', credits:3});
+CREATE (:Course {name:'Algorithms', credits:4});
+CREATE (:Course {name:'Statistics', credits:3});
+
+// Persons (for recommendations)
+CREATE (:Person {name:'Alice', role:'Professor'});
+CREATE (:Person {name:'Bob', role:'Student'});
+CREATE (:Person {name:'Charlie', role:'Professor'});
+
+// Department conducts Courses
+MATCH (d:Department {name:'Physics'}), (c:Course {name:'Quantum Mechanics'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+MATCH (d:Department {name:'Geography'}), (c:Course {name:'Geography of India'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+MATCH (d:Department {name:'Computer'}), (c:Course {name:'Data Structures'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+MATCH (d:Department {name:'Mathematics'}), (c:Course {name:'Calculus'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+MATCH (d:Department {name:'Computer'}), (c:Course {name:'Algorithms'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+MATCH (d:Department {name:'Mathematics'}), (c:Course {name:'Statistics'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+// Multiple departments conducting the same course
+MATCH (d:Department {name:'Mathematics'}), (c:Course {name:'Data Structures'})
+CREATE (d)-[:CONDUCTS]->(c);
+
+// Recommendations
+MATCH (p:Person {name:'Alice'}), (c:Course {name:'Quantum Mechanics'})
+CREATE (c)-[:RECOMMENDED_BY {rating:5}]->(p);
+
+MATCH (p:Person {name:'Bob'}), (c:Course {name:'Geography of India'})
+CREATE (c)-[:RECOMMENDED_BY {rating:4}]->(p);
+
+MATCH (p:Person {name:'Charlie'}), (c:Course {name:'Data Structures'})
+CREATE (c)-[:RECOMMENDED_BY {rating:5}]->(p);
+
+MATCH (p:Person {name:'Alice'}), (c:Course {name:'Algorithms'})
+CREATE (c)-[:RECOMMENDED_BY {rating:5}]->(p);
+
+3. Answer the following Queries :
+a. List the details of all the departments in the university. [3]
+MATCH (d:Department)
+RETURN d.name, d.head, d.location;
+
+b. List the names of the courses provided by Physics department. [3]
+MATCH (d:Department {name:'Physics'})-[:CONDUCTS]->(c:Course)
+RETURN c.name;
+
+c. List the most recommended course in Geography department. [4]
+MATCH (d:Department {name:'Geography'})-[:CONDUCTS]->(c:Course)<-[:RECOMMENDED_BY]-(:Person)
+RETURN c.name, COUNT(*) AS recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1;
+
+d. List the names of common courses across Mathematics and
+computer department. [4
+MATCH (m:Department {name:'Mathematics'})-[:CONDUCTS]->(c:Course)<-[:CONDUCTS]-(co:Department {name:'Computer'})
+RETURN c.name;

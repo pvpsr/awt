@@ -1,0 +1,141 @@
+Create a web page , show a button with a text “start download” , when click in
+start download a progress bar must be initialized with value 0 then increase by
+5 in each second then at the end of downloading process alert the message
+“Download completed”
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Download Progress</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 80px;
+      }
+
+      #progressContainer {
+        width: 60%;
+        height: 25px;
+        background-color: #ddd;
+        margin: 20px auto;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      #progressBar {
+        height: 100%;
+        width: 0%;
+        background-color: green;
+        transition: width 0.5s linear;
+      }
+
+      button {
+        padding: 10px 25px;
+        font-size: 18px;
+        background-color: dodgerblue;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: rgb(20, 100, 200);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Download Simulation</h2>
+
+    <button onclick="startDownload()">Start Download</button>
+
+    <div id="progressContainer">
+      <div id="progressBar"></div>
+    </div>
+
+    <p id="status"></p>
+
+    <script>
+      function startDownload() {
+        let width = 0;
+        const bar = document.getElementById("progressBar");
+        document.getElementById("status").innerHTML = "Downloading...";
+
+        const interval = setInterval(() => {
+          width += 5;
+          bar.style.width = width + "%";
+
+          if (width >= 100) {
+            clearInterval(interval);
+            document.getElementById("status").innerHTML = "Download Completed!";
+            alert("Download completed");
+          }
+        }, 1000); // increases every 1 second
+      }
+    </script>
+  </body>
+</html>
+
+
+Model the following nursery management information as a graph model,
+and answer the following queries using Cypher.
+Nursery content various types of plants, fertilizers and required products.
+Customer visit the nursery or use an app , purchase the plants and necessary
+products also rate and recommend the app
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+CREATE (:Plant {name:'Rose', type:'Flowering', stock:800})
+CREATE (:Plant {name:'Tulsi', type:'Medicinal', stock:300})
+CREATE (:Plant {name:'Money Plant', type:'Creeper', stock:600})
+CREATE (:Plant {name:'Hibiscus', type:'Flowering', stock:700})
+CREATE (:Plant {name:'Aloe Vera', type:'Medicinal', stock:400});
+
+CREATE (:Supplier {name:'GreenFarm', rating:4.5});
+CREATE (:Supplier {name:'Mahayog', rating:4.2});
+CREATE (:Supplier {name:'Sai Nursery', rating:4.8});
+
+MATCH (s:Supplier {name:'GreenFarm'}),(p:Plant {name:'Rose'})  
+CREATE (s)-[:SUPPLIES]->(p);
+
+MATCH (s:Supplier {name:'Sai Nursery'}),(p:Plant {name:'Money Plant'})  
+CREATE (s)-[:SUPPLIES]->(p);
+
+MATCH (s:Supplier {name:'Mahayog'}),(p:Plant {name:'Hibiscus'})  
+CREATE (s)-[:SUPPLIES]->(p);
+
+CREATE (:Order {date:'2023-10-10', qty:550})-[:CONTAINS]->(:Plant {name:'Jasmine'});
+
+
+3. Answer the following queries using Cypher:
+a. List the types of plants from your graph model [3]
+
+MATCH (p:Plant)
+RETURN DISTINCT p.type;
+
+b. List the popular flowering plants. [3]
+MATCH (p:Plant)
+WHERE p.type = 'Flowering' AND p.stock > 500
+RETURN p.name;
+
+
+c. List the names of plants sold plant where qty>500 in last 2 days [4]
+
+MATCH (o:Order)-[:CONTAINS]->(p:Plant)
+WHERE o.qty > 500 
+  AND o.date >= date() - duration('P2D')
+RETURN p.name, o.qty;
+
+d. List the names of suppliers in decreasing order who supplies
+“Creepers”. [4]
+
+MATCH (s:Supplier)-[:SUPPLIES]->(p:Plant)
+WHERE p.type = 'Creeper'
+RETURN s.name, s.rating
+ORDER BY s.rating DESC;

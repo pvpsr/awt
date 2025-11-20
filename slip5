@@ -1,0 +1,131 @@
+Write a HTML code, which generate the following output
+ [ Apply border, border radiu
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>List of Persons</title>
+    <style>
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            font-weight: bold;
+        }
+        .title {
+            text-align: center;
+            font-weight: bold;
+            padding: 8px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+
+<table>
+    <tr>
+        <th colspan="4" class="title">List of Persons</th>
+    </tr>
+
+    <tr>
+        <th>Srno</th>
+        <th>Person Name</th>
+        <th>Age</th>
+        <th>Country</th>
+    </tr>
+
+    <tr>
+        <td>1</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
+
+
+
+1. Model the following database. Many employees working on one project.
+A company has various ongoing projects.
+
+{
+  "emp_id": 1,
+  "name": "Amit",
+  "project_id": 101
+}
+
+
+
+2. Assume appropriate attributes and collections as per the query
+requirements. [3]
+
+{
+  "project_id": 101,
+  "project_name": "Website Development",
+  "project_type": "Software",
+  "duration_months": 4
+}
+
+
+3. Insert at least 5 documents in each collection. [3]
+
+db.employees.insertMany([
+  { emp_id: 1, name: "Amit", project_id: 101 },
+  { emp_id: 2, name: "Pooja", project_id: 102 },
+  { emp_id: 3, name: "Rahul", project_id: 101 },
+  { emp_id: 4, name: "Sneha", project_id: 103 },
+  { emp_id: 5, name: "Mr. Patil", project_id: 102 }
+])
+
+db.projects.insertMany([
+  { project_id: 101, project_name: "Website Development", project_type: "Software", duration_months: 4 },
+  { project_id: 102, project_name: "Mobile App", project_type: "Software", duration_months: 2 },
+  { project_id: 103, project_name: "Marketing Campaign", project_type: "Marketing", duration_months: 5 },
+  { project_id: 104, project_name: "Data Analysis", project_type: "Analytics", duration_months: 6 },
+  { project_id: 105, project_name: "Cloud Migration", project_type: "IT", duration_months: 7 }
+])
+
+4. Answer the following Queries
+a. List all names of projects where Project_type =….. [3]
+
+db.projects.find({ project_type: "Software" }, { project_name: 1, _id: 0 })
+
+b. List all the projects with duration greater than 3 months [3]
+
+db.projects.find({ duration_months: { $gt: 3 } })
+
+c. Count no. of employees working on ……..project [4]
+
+db.employees.count({ project_id: 101 })
+
+
+d. List the names of projects on which Mr. Patil is working
+
+db.employees.find({ name: "Mr. Patil" })

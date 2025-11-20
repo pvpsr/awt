@@ -1,0 +1,161 @@
+Write a bootstrap program for the following “The .table class adds basic styling
+(light padding and only horizontal dividers) to a table” The table can have the
+first name, last name, and email id as columns
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bootstrap Table</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container mt-3">
+      <h3>Employee Information</h3>
+
+      <table class="table">
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email ID</th>
+        </tr>
+
+        <tr>
+          <td>Amit</td>
+          <td>Sharma</td>
+          <td>amit@gmail.com</td>
+        </tr>
+
+        <tr>
+          <td>Pooja</td>
+          <td>Patil</td>
+          <td>pooja@gmail.com</td>
+        </tr>
+
+        <tr>
+          <td>Rohan</td>
+          <td>Deshmukh</td>
+          <td>rohan@gmail.com</td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>
+
+
+1. Model the following information system as a document database.
+Consider hospitals around Nashik. Each hospital may have one or more
+specializations like Pediatric, Gynaec, Orthopedic, etc. A person can
+recommend/provide review for a hospital. A doctor can give service to one
+or more hospitals.
+2. Assume appropriate attributes and collections as per the query
+requirements. [3]
+
+{
+  "_id": ObjectId(),
+  "name": "CityCare Hospital",
+  "city": "Nashik",
+  "specializations": ["Pediatric", "Orthopedic"],
+  "rating": 4.5
+}
+
+
+{
+  "_id": ObjectId(),
+  "name": "Dr. Deshmukh",
+  "specialization": "Orthopedic",
+  "hospital_ids": [ObjectId("..."), ObjectId("...")]
+}
+
+
+{
+  "_id": ObjectId(),
+  "hospital_id": ObjectId("..."),
+  "person_name": "Rahul Patil",
+  "review": "Good service",
+  "rating": 4
+}
+
+
+
+3. Insert at least 10 documents in each collection. [3]
+
+db.hospitals.insertMany([
+  {name: "CityCare Hospital", city: "Nashik", specializations:["Pediatric","Orthopedic"], rating:4.5},
+  {name: "Global Hospital", city: "Nashik", specializations:["Gynaec","Cardiac"], rating:4.2},
+  {name: "MetroCare Hospital", city: "Mumbai", specializations:["Orthopedic","Neuro"], rating:3.9},
+  {name: "Lifeline Hospital", city: "Nashik", specializations:["Gynaec","Pediatric"], rating:4.7},
+  {name: "Sunshine Hospital", city: "Pune", specializations:["Orthopedic","Dermatology"], rating:4.1},
+  {name: "Wellness Hospital", city: "Nashik", specializations:["Cardiac","Neuro"], rating:4.6},
+  {name: "Healing Touch Hospital", city: "Nashik", specializations:["Pediatric","Orthopedic"], rating:3.8},
+  {name: "Prime Hospital", city: "Mumbai", specializations:["Gynaec","Dental"], rating:4.0},
+  {name: "Apex Hospital", city: "Nashik", specializations:["Dermatology","Cardiac"], rating:4.4},
+  {name: "CarePlus Hospital", city: "Nashik", specializations:["Orthopedic","Neuro"], rating:4.3}
+]);
+
+
+db.doctors.insertMany([
+  {name:"Dr. Deshmukh", specialization:"Orthopedic", hospital_ids:[]},
+  {name:"Dr. Patil", specialization:"Gynaec", hospital_ids:[]},
+  {name:"Dr. Kulkarni", specialization:"Pediatric", hospital_ids:[]},
+  {name:"Dr. Shinde", specialization:"Cardiac", hospital_ids:[]},
+  {name:"Dr. Jadhav", specialization:"Neuro", hospital_ids:[]},
+  {name:"Dr. More", specialization:"Dermatology", hospital_ids:[]},
+  {name:"Dr. Pawar", specialization:"Orthopedic", hospital_ids:[]},
+  {name:"Dr. Gaikwad", specialization:"Dental", hospital_ids:[]},
+  {name:"Dr. Bhosale", specialization:"Cardiac", hospital_ids:[]},
+  {name:"Dr. Nikam", specialization:"Gynaec", hospital_ids:[]}
+]);
+
+
+db.reviews.insertMany([
+  {hospital_name:"CityCare Hospital", person_name:"Rahul", review:"Good", rating:4},
+  {hospital_name:"Global Hospital", person_name:"Sneha", review:"Excellent service", rating:5},
+  {hospital_name:"MetroCare Hospital", person_name:"Amit", review:"Average", rating:3},
+  {hospital_name:"Lifeline Hospital", person_name:"Sagar", review:"Very good", rating:5},
+  {hospital_name:"Sunshine Hospital", person_name:"Anjali", review:"Good", rating:4},
+  {hospital_name:"Wellness Hospital", person_name:"Pratik", review:"Nice", rating:4},
+  {hospital_name:"Healing Touch Hospital", person_name:"Reshma", review:"Decent", rating:3},
+  {hospital_name:"Prime Hospital", person_name:"Arun", review:"Good", rating:4},
+  {hospital_name:"Apex Hospital", person_name:"Soham", review:"Excellent", rating:5},
+  {hospital_name:"CarePlus Hospital", person_name:"Meera", review:"Super", rating:5}
+]);
+
+
+
+4. Answer the following Queries
+a. List the names of hospitals with………… specialization. [3]
+
+db.hospitals.find(
+  { specializations: "Orthopedic" },
+  { name: 1, _id: 0 }
+);
+
+
+b. List the Names of all hospital located in ……. city [3]
+
+db.hospitals.find(
+  { city: "Nashik" },
+  { name: 1, _id: 0 }
+);
+
+c. List the names of hospitals where Dr. Deshmukh visits [4]
+
+var doc = db.doctors.findOne({ name: "Dr. Deshmukh" });
+
+db.hospitals.find(
+  { _id: { $in: doc.hospital_ids } },
+  { name: 1, _id: 0 }
+);
+
+
+d. List the names of hospitals whose rating >=4 
+db.hospitals.find(
+  { rating: { $gte: 4 } },
+  { name: 1, rating: 1, _id: 0 }
+);

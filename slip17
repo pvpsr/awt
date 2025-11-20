@@ -1,0 +1,134 @@
+Design HTML 5 Page Using CSS which display the following Box ( use Box Model Property in
+ C
+
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Box Model Example</title>
+
+    <style>
+        body {
+            background-color: orange;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .outer-box {
+            width: 300px;
+            height: 250px;
+            background-color: yellow;
+            border: 5px solid black;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .inner-box {
+            background-color: yellow;
+            border: 3px solid black;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            width: 70%;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="outer-box">
+        <div class="inner-box">
+            M.Sc (Computer Sci)
+        </div>
+
+        <div class="inner-box">
+            Academic Year <br> 2023-24
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
+Model the following Books and Publisher information as a graph model,
+and answer the following queries using Cypher.
+Author wrote various types of books which is published by publishers.
+A reader reads a books according to his linking and can
+recommend/provide review for it.
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model.[3]
+
+Authors
+CREATE (:Author {name:'Ajay'});
+CREATE (:Author {name:'Meera'});
+CREATE (:Author {name:'Karan'});
+
+Publishers
+CREATE (:Publisher {name:'Sage', address:'Mumbai'});
+CREATE (:Publisher {name:'Navneet', address:'Pune'});
+CREATE (:Publisher {name:'Nirali', address:'Nashik'});
+
+Books
+CREATE (:Book {title:'Jungle Fun', type:'Comics', price:200});
+CREATE (:Book {title:'Magic World', type:'Comics', price:150});
+CREATE (:Book {title:'Data Science', type:'Education', price:500});
+
+Readers
+CREATE (:Reader {name:'Soham', city:'Nashik'});
+CREATE (:Reader {name:'Sneha', city:'Pune'});
+CREATE (:Reader {name:'Riya', city:'Mumbai'});
+
+Relationships
+MATCH (a:Author {name:'Ajay'}),(b:Book {title:'Jungle Fun'})
+CREATE (a)-[:WROTE]->(b);
+
+MATCH (a:Author {name:'Meera'}),(b:Book {title:'Magic World'})
+CREATE (a)-[:WROTE]->(b);
+
+MATCH (b:Book {title:'Jungle Fun'}),(p:Publisher {name:'Sage'})
+CREATE (b)-[:PUBLISHED_BY]->(p);
+
+MATCH (b:Book {title:'Magic World'}),(p:Publisher {name:'Navneet'})
+CREATE (b)-[:PUBLISHED_BY]->(p);
+
+MATCH (r:Reader {name:'Soham'}),(b:Book {title:'Jungle Fun'})
+CREATE (r)-[:READ]->(b),
+       (r)-[:RATED {stars:4}]->(b);
+
+MATCH (r:Reader {name:'Sneha'}),(b:Book {title:'Magic World'})
+CREATE (r)-[:RATED {stars:3}]->(b);
+
+
+3. Answer the Queries
+a. List the names of authors who wrote “Comics”. [3]
+
+MATCH (a:Author)-[:WROTE]->(b:Book {type:'Comics'})
+RETURN a.name;
+
+b. Count no. of readers of _____book published by
+ “Sage”. [3]
+
+ MATCH (r:Reader)-[:READ]->(b:Book)-[:PUBLISHED_BY]->(p:Publisher {name:'Sage'})
+WHERE b.title = 'Jungle Fun'
+RETURN COUNT(r) AS total_readers;
+
+
+c. List all the publisher whose name starts with “N” [4]
+
+MATCH (p:Publisher)
+WHERE p.name STARTS WITH 'N'
+RETURN p.name;
+
+d. List the names of people who have given a rating of (>=3) for
+______ book [4]
+
+MATCH (r:Reader)-[rat:RATED]->(b:Book {title:'Jungle Fun'})
+WHERE rat.stars >= 3
+RETURN r.name;
+
+
+
+

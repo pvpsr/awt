@@ -1,0 +1,156 @@
+Create an html page named as “calendar.html”
+ Use necessary input types and get following output
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Input Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            width: 350px;
+            margin: auto;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Calendar Input Form</h2>
+    <form action="#" method="POST">
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" name="date">
+
+        <label for="datetime">Select Date and Time (datetime):</label>
+        <input type="datetime" id="datetime" name="datetime">
+
+        <label for="datetime-local">Select Local Date and Time:</label>
+        <input type="datetime-local" id="datetime-local" name="datetime-local">
+
+        <label for="month">Select Month:</label>
+        <input type="month" id="month" name="month">
+
+        <label for="time">Select Time:</label>
+        <input type="time" id="time" name="time">
+
+        <label for="week">Select Week:</label>
+        <input type="week" id="week" name="week">
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>
+
+
+Model the following Library information system as a graph model,and answer
+the following queries using Cypher.
+Consider a library information system having different types of books like text,
+reference, bibliography etc. A student can buy one or more types of book. A
+student can recommend or rate a book according to its type.
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, and
+visualize your actual Graph model. [3]
+
+// Books
+CREATE (:Book {title:'Physics', type:'Text'});
+CREATE (:Book {title:'Math Reference', type:'Reference'});
+CREATE (:Book {title:'History Bibliography', type:'Bibliography'});
+CREATE (:Book {title:'Chemistry', type:'Text'});
+CREATE (:Book {title:'English Reference', type:'Reference'});
+
+// Students
+CREATE (:Student {name:'Alice'});
+CREATE (:Student {name:'Bob'});
+CREATE (:Student {name:'Charlie'});
+
+// Purchases
+MATCH (s:Student {name:'Alice'}), (b:Book {title:'Physics'})
+CREATE (s)-[:BOUGHT]->(b);
+
+MATCH (s:Student {name:'Alice'}), (b:Book {title:'Math Reference'})
+CREATE (s)-[:BOUGHT]->(b);
+
+MATCH (s:Student {name:'Bob'}), (b:Book {title:'Chemistry'})
+CREATE (s)-[:BOUGHT]->(b);
+
+MATCH (s:Student {name:'Charlie'}), (b:Book {title:'English Reference'})
+CREATE (s)-[:BOUGHT]->(b);
+
+// Recommendations / Ratings
+MATCH (s:Student {name:'Alice'}), (b:Book {title:'Physics'})
+CREATE (s)-[:RECOMMENDED {rating:5}]->(b);
+
+MATCH (s:Student {name:'Bob'}), (b:Book {title:'Chemistry'})
+CREATE (s)-[:RECOMMENDED {rating:4}]->(b);
+
+MATCH (s:Student {name:'Charlie'}), (b:Book {title:'English Reference'})
+CREATE (s)-[:RECOMMENDED {rating:5}]->(b);
+
+3. Answer the following Queries :
+a. List the books of type “text” [3]
+MATCH (b:Book {type:'Text'})
+RETURN b.title;
+
+b. List the name of student who bought a text and reference types
+books.[3]
+
+MATCH (s:Student)-[:BOUGHT]->(b1:Book {type:'Text'}),
+      (s)-[:BOUGHT]->(b2:Book {type:'Reference'})
+RETURN DISTINCT s.name;
+
+c. List the most recommended book type. [4]
+MATCH (s:Student)-[:RECOMMENDED]->(b:Book)
+RETURN b.type, COUNT(*) AS recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1;
+
+d. List the student who buy the more than one type of book [4
+MATCH (s:Student)-[:BOUGHT]->(b:Book)
+WITH s, COLLECT(DISTINCT b.type) AS book_types
+WHERE SIZE(book_types) > 1
+RETURN s.name, book_types;
+
+

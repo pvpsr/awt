@@ -1,0 +1,149 @@
+Create a 3D text, apply appropriate font, style, color. Use : Hover in the style
+selector so that the 3D effects appear only when you hover over the text
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>3D Hover Text</title>
+
+    <!-- Nice bold font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        background: #f0f4f8;
+        margin: 0;
+        font-family: "Poppins", Arial, sans-serif;
+      }
+
+      /* container that provides perspective for 3D transform */
+      .scene {
+        perspective: 900px;
+        text-align: center;
+      }
+
+      .text3d {
+        display: inline-block;
+        font-size: 64px; /* change size as required */
+        color: #1f2937; /* base color */
+        letter-spacing: 1px;
+        transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+          color 0.25s ease, text-shadow 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+        /* subtle flat appearance when not hovered */
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6),
+          0 2px 0 rgba(0, 0, 0, 0.02);
+        cursor: pointer;
+        padding: 18px 26px;
+        border-radius: 8px;
+        user-select: none;
+      }
+
+      /* 3D effect active only on hover */
+      .text3d:hover {
+        color: #fffbf0; /* text color when hovered */
+        transform: translateY(-14px) rotateX(18deg);
+        /* many layered shadows create extrusion / depth */
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6),
+          /* light top highlight */ 0 2px 0 rgba(0, 0, 0, 0.03), 0 4px 0 #d1d5db,
+          0 6px 0 #b6bcc6, 0 8px 0 #98a0ad, 0 10px 0 #7b8491,
+          0 12px 8px rgba(0, 0, 0, 0.25); /* soft shadow below */
+        /* optional subtle glow to emphasize */
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+      }
+
+      /* small helper for explanatory text */
+      .hint {
+        margin-top: 18px;
+        color: #475569;
+        font-size: 14px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="text3d">Hover to see 3D</div>
+      <div class="hint">
+        Move your mouse over the text to activate the 3D effect
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+1. Model the following information as a document database.
+A customer operates his bank account, does various transactions and get
+the banking services
+2. Assume appropriate attributes and collections as per the query
+requirements. [3]
+3. Insert at least 5 documents in each collection. [3]
+db.customers.insertMany([
+  { cust_id: 1, fname: "Sanjay", lname: "Patil", address: "Pune", branch: "Pune" },
+  { cust_id: 2, fname: "Aniket", lname: "Prabhu", address: "Nashik", branch: "Nashik" },
+  { cust_id: 3, fname: "Sneha", lname: "Kulkarni", address: "Mumbai", branch: "Mumbai" },
+  { cust_id: 4, fname: "Rohit", lname: "Deshmukh", address: "Pune", branch: "Pune" },
+  { cust_id: 5, fname: "Shubham", lname: "Gadre", address: "Pune", branch: "Pune" }
+]);
+
+db.accounts.insertMany([
+  { acc_no: 101, cust_id: 1, acc_type: "Saving", open_date: "2020-01-01", branch: "Pune" },
+  { acc_no: 102, cust_id: 2, acc_type: "Current", open_date: "2020-01-01", branch: "Nashik" },
+  { acc_no: 103, cust_id: 3, acc_type: "Saving", open_date: "2020-01-01", branch: "Mumbai" },
+  { acc_no: 104, cust_id: 4, acc_type: "Loan", open_date: "2021-02-15", branch: "Pune" },
+  { acc_no: 105, cust_id: 5, acc_type: "Saving", open_date: "2020-01-01", branch: "Pune" }
+]);
+
+
+4. Answer the following Queries.
+a. List names of all customers whose first name starts with a “S” [3]
+
+db.customers.find(
+  { fname: /^S/ },
+  { fname: 1, lname: 1, _id: 0 }
+);
+
+
+b. List all customers who has open an account on 1/1/2020 in ___branch
+
+db.accounts.aggregate([
+  { $match: { open_date: "2020-01-01", branch: "Pune" } },
+  {
+    $lookup: {
+      from: "customers",
+      localField: "cust_id",
+      foreignField: "cust_id",
+      as: "customer_details"
+    }
+  }
+]);
+
+
+c. List the names customers where acctype=”Saving” [4]
+
+db.accounts.aggregate([
+  { $match: { acc_type: "Saving" } },
+  {
+    $lookup: {
+      from: "customers",
+      localField: "cust_id",
+      foreignField: "cust_id",
+      as: "customer_data"
+    }
+  },
+  { $project: { _id: 0, "customer_data.fname": 1, "customer_data.lname": 1 } }
+]);
+
+d. Count total no. of loan account holder of …….branch 
+
+db.loan_accounts.countDocuments({ branch: "Pune" });
+

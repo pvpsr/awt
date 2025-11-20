@@ -1,0 +1,130 @@
+Write an HTML 5 program for student registration form for college
+admission. Use input type like search, email, date etc
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+
+<body>
+
+    <h2>College Admission – Student Registration Form</h2>
+
+    <form>
+
+        <label>Student Name:</label>
+        <input type="text" name="name" required><br><br>
+
+        <label>Email ID:</label>
+        <input type="email" name="email" required><br><br>
+
+        <label>Mobile Number:</label>
+        <input type="tel" name="mobile" maxlength="10" required><br><br>
+
+        <label>Search Course:</label>
+        <input type="search" name="course" placeholder="Search Course"><br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required><br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female<br><br>
+
+        <label>Address:</label><br>
+        <textarea name="address" rows="3" cols="30"></textarea><br><br>
+
+        <label>Select Stream:</label>
+        <select name="stream">
+            <option>Science</option>
+            <option>Commerce</option>
+            <option>Arts</option>
+        </select><br><br>
+
+        <label>Upload Photo:</label>
+        <input type="file" name="photo"><br><br>
+
+        <label>Hobbies:</label><br>
+        <input type="checkbox" name="h1"> Reading
+        <input type="checkbox" name="h2"> Sports
+        <input type="checkbox" name="h3"> Music<br><br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Clear</button>
+
+    </form>
+
+</body>
+</html>
+
+
+1. Model the following Customer Loan information as a documentdatabase.
+ Consider Customer Loan information system where the customer can take
+ many types of loans.
+2. Assume appropriate attributes and collections as per the query
+requirements [3]
+ 3. Insert at least 10 documents in each collection. [3]
+
+ db.customers.insertMany([
+  { cid: 1, name: "Deepak", city: "Nashik", address: "MG Road" },
+  { cid: 2, name: "Dinesh", city: "Pune", address: "Karve Nagar" },
+  { cid: 3, name: "Mahesh", city: "Pimpri", address: "Main Chowk" },
+  { cid: 4, name: "Patil", city: "Nashik", address: "College Road" },
+  { cid: 5, name: "Rohan", city: "Pimpri", address: "Market Road" },
+  { cid: 6, name: "Dipali", city: "Mumbai", address: "Andheri" },
+  { cid: 7, name: "Amit", city: "Pune", address: "Katraj" },
+  { cid: 8, name: "Darshan", city: "Pimpri", address: "Ravet" },
+  { cid: 9, name: "Kiran", city: "Thane", address: "Central Road" },
+  { cid: 10, name: "Pratik", city: "Nashik", address: "Satpur" }
+]);
+
+
+db.loans.insertMany([
+  { loan_id: 1, cid: 1, type: "Home", loan_amt: 250000 },
+  { loan_id: 2, cid: 2, type: "Car", loan_amt: 90000 },
+  { loan_id: 3, cid: 3, type: "Gold", loan_amt: 50000 },
+  { loan_id: 4, cid: 4, type: "Home", loan_amt: 150000 },
+  { loan_id: 5, cid: 5, type: "Personal", loan_amt: 80000 },
+  { loan_id: 6, cid: 6, type: "Business", loan_amt: 300000 },
+  { loan_id: 7, cid: 7, type: "Car", loan_amt: 120000 },
+  { loan_id: 8, cid: 8, type: "Education", loan_amt: 70000 },
+  { loan_id: 9, cid: 9, type: "Home", loan_amt: 200000 },
+  { loan_id: 10, cid: 10, type: "Gold", loan_amt: 40000 }
+]);
+
+
+ 4. Answer the following Queries.
+a. List all customers whose name starts with 'D' character [3]
+
+db.customers.find({ name: /^D/ })
+
+b.List the names of customer in descending order who has taken a loan
+from Pimpri city. [3]
+
+db.customers.find({ city: "Pimpri" }).sort({ name: -1 })
+
+c.Display customer details having maximum loan amount. [4]
+
+db.loans.aggregate([
+  { $sort: { loan_amt: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "customers",
+      localField: "cid",
+      foreignField: "cid",
+      as: "customer_details"
+    }
+  }
+])
+
+d.Update the address of customer whose name is “Mr. Patil” and
+loan_amt is greater than 100000. [4]
+
+db.customers.updateMany(
+  { name: "Patil" },
+  { $set: { address: "New Updated Address" } }
+)
+
+

@@ -1,0 +1,105 @@
+Design an HTML form to take the information of a customer for booking a
+travel plan consisting of fields such as name, address, contact no., gender,
+preferred season(Checkboxes), location type(to be selected from a list) etc.
+You should provide button to submit as well as reset the form contents
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Booking Form</title>
+</head>
+
+<body>
+<h2>Travel Plan Booking Form</h2>
+
+<form>
+
+    <label>Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Address:</label><br>
+    <textarea name="address" rows="3" cols="30"></textarea><br><br>
+
+    <label>Contact No:</label><br>
+    <input type="tel" name="contact" required><br><br>
+
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other
+    <br><br>
+
+    <label>Preferred Season:</label><br>
+    <input type="checkbox" name="season" value="Summer"> Summer<br>
+    <input type="checkbox" name="season" value="Winter"> Winter<br>
+    <input type="checkbox" name="season" value="Monsoon"> Monsoon<br><br>
+
+    <label>Location Type:</label><br>
+    <select name="location">
+        <option value="Hill Station">Hill Station</option>
+        <option value="Beach">Beach</option>
+        <option value="Desert">Desert</option>
+        <option value="City Tour">City Tour</option>
+    </select>
+    <br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+
+</form>
+
+</body>
+</html>
+
+
+Model the following system as a graph model, and answer the queries using
+Cypher.
+Government provides various scholarships for students. A students apply for
+scholarship. Student can get benefits of more than one scholarship if satisfies
+the criteria. Student can recommend it for his friends or other family members
+1. Identify the labels and relationships, along with their properties, and
+draw a high-level Graph model. [3]
+2. Create nodes and relationships, along with their properties, andvisualize
+your actual Graph model. [3]
+
+Create Students
+CREATE (:Student {sid:1, name:"Amit", category:"OBC", income:120000, year:"2020-2021"}),
+       (:Student {sid:2, name:"Riya", category:"SC", income:90000, year:"2020-2021"}),
+       (:Student {sid:3, name:"Sagar", category:"OBC", income:150000, year:"2021-2022"}),
+       (:Student {sid:4, name:"Komal", category:"NT", income:70000, year:"2020-2021"});
+
+Create Scholarships
+CREATE (:Scholarship {scid:1, sc_name:"Post Matric", type:"OBC", income_limit:200000}),
+       (:Scholarship {scid:2, sc_name:"EBC", type:"Open", income_limit:100000}),
+       (:Scholarship {scid:3, sc_name:"Minority", type:"Minority", income_limit:150000});
+
+
+3. Answer the following Queries in Cypher:
+a. List the names of scholarship for OBC category.[3]
+
+MATCH (s:Scholarship)
+WHERE s.type = "OBC"
+RETURN s.sc_name;
+
+b. Count no. of students who are benefitted by ____ scholarship in year
+2020-2021 [3]
+
+MATCH (st:Student)-[r:BENEFITTED_FROM]->(sc:Scholarship)
+WHERE sc.sc_name = "Post Matric" AND r.year = "2020-2021"
+RETURN COUNT(st) AS total_students;
+
+
+c. Update the income limit for _____scholarship. [4]
+
+MATCH (s:Scholarship {sc_name:"EBC"})
+SET s.income_limit = 150000
+RETURN s;
+
+
+d. List the most popular scholarship. [4]
+
+MATCH (st:Student)-[:BENEFITTED_FROM]->(sc:Scholarship)
+RETURN sc.sc_name, COUNT(st) AS total
+ORDER BY total DESC
+LIMIT 1;
+

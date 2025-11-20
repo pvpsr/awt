@@ -1,0 +1,155 @@
+Create a useful web with the following information and structure using
+HTML5 tags like:<header> , <footer>, <nav>, <aside>, <section>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 Layout Example</title>
+    <style>
+        header, nav, section, aside, footer{
+            border: 1px solid black;
+            margin: 5px;
+            padding: 10px;
+        }
+        main{
+            display: flex;
+        }
+        aside{
+            width: 25%;
+        }
+        section{
+            width: 75%;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Useful Web Page</h1>
+    <p>Welcome to my HTML5 structured website</p>
+</header>
+
+<nav>
+    <a href="#">Home</a> |
+    <a href="#">Services</a> |
+    <a href="#">About</a> |
+    <a href="#">Contact</a>
+</nav>
+
+<main>
+    <aside>
+        <h3>Quick Links</h3>
+        <ul>
+            <li>Latest News</li>
+            <li>Popular Articles</li>
+            <li>Upcoming Events</li>
+        </ul>
+    </aside>
+
+    <section>
+        <h2>Main Content</h2>
+        <p>
+            This is the main section of the webpage where useful 
+            information is displayed. You can add text, images, 
+            and additional details here.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 My Website | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+1. Model the following Student Competition information as a document
+database. Consider Student competition information where the student can
+participate in many competitions.
+2. Assume appropriate attributes and collections as per the query
+requirements [3]
+
+students
+{ sid, name, class, competitions:[competition_ids] }
+
+competitions
+{ cid, cname, participants:[student_ids], winners:[1st,2nd,3rd] }
+
+3. Insert at least 10 documents in each collection. [3]
+
+db.students.insertMany([
+ {sid:1, name:"Amit", class:"FY", competitions:[1,2]},
+ {sid:2, name:"Riya", class:"SY", competitions:[1]},
+ {sid:3, name:"Sagar", class:"FY", competitions:[3]},
+ {sid:4, name:"Sneha", class:"TY", competitions:[2,3]},
+ {sid:5, name:"Rahul", class:"FY", competitions:[1]},
+ {sid:6, name:"Pooja", class:"SY", competitions:[2]},
+ {sid:7, name:"Arjun", class:"TY", competitions:[3]},
+ {sid:8, name:"Komal", class:"FY", competitions:[1,3]},
+ {sid:9, name:"Neha", class:"SY", competitions:[2]},
+ {sid:10, name:"Kiran", class:"TY", competitions:[1]}
+])
+
+
+
+db.competitions.insertMany([
+ {cid:1, cname:"Programming", 
+  participants:[1,2,5,8,10],
+  winners:["Amit","Riya","Kiran"]
+ },
+
+ {cid:2, cname:"Poster Making",
+  participants:[1,4,6,9],
+  winners:["Sneha","Pooja","Neha"]
+ },
+
+ {cid:3, cname:"E-Rangoli",
+  participants:[3,4,7,8],
+  winners:["Komal","Sneha","Arjun"]
+ },
+
+ {cid:4, cname:"Dance",
+  participants:[2,5,9,10],
+  winners:["Riya","Rahul","Neha"]
+ },
+
+ {cid:5, cname:"Singing",
+  participants:[1,3,6,7],
+  winners:["Amit","Sagar","Pooja"]
+ },
+
+ {cid:6, cname:"Quiz", participants:[1,2,3], winners:["Amit","Riya","Sagar"] },
+ {cid:7, cname:"Coding", participants:[3,5,10], winners:["Rahul","Kiran","Sagar"] },
+ {cid:8, cname:"Debate", participants:[4,6,8], winners:["Sneha","Pooja","Komal"] },
+ {cid:9, cname:"Drawing", participants:[1,5,7], winners:["Amit","Rahul","Arjun"] },
+ {cid:10,cname:"Maths Olympiad", participants:[2,8,9], winners:["Komal","Neha","Riya"] }
+])
+
+4. Answer the following Queries.
+a. Display average no. of students participating in each competition.[3]
+
+db.competitions.aggregate([
+ { $project: { cname:1, avg_students: { $size:"$participants" } } }
+])
+
+b. Find the number of student for programming competition. [3]
+
+db.competitions.aggregate([
+ { $match:{ cname:"Programming" }},
+ { $project:{ total_students:{ $size:"$participants" }}}
+])
+
+c. Display the names of first three winners of each competition. [4]
+
+db.competitions.find({}, { cname:1, winners:1 })
+
+d. Display students from class 'FY’ and participated in 'E-Rangoli '
+Competition. [4]
+
+var er = db.competitions.findOne({cname:"E-Rangoli"}).participants;
